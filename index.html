@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><title>學測單字二選一</title><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Noto+Sans+TC:wght@400;500;700&display=swap"><style>
+/* Layout: a single answer-card column; a strip of bubbles records each question, options are bubbles you fill in. */
+:root{--bg:#e9f0ee;--card:#fbfdfc;--fg:#17302f;--soft:#506967;--line:#bccdca;--accent:#a8325c;--on:#fff;--ok:#14714b;--okbg:#dcefe3;--bad:#b3371c;--badbg:#f8e2dc;
+--en:"Atkinson Hyperlegible",Verdana,sans-serif;--zh:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1d1c;--card:#172a28;--fg:#e4efec;--soft:#9db5b1;--line:#375350;--accent:#f08bae;--on:#2d0816;--ok:#74d3a3;--okbg:#17402f;--bad:#ff9b81;--badbg:#4a2319;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1d1c;--card:#172a28;--fg:#e4efec;--soft:#9db5b1;--line:#375350;--accent:#f08bae;--on:#2d0816;--ok:#74d3a3;--okbg:#17402f;--bad:#ff9b81;--badbg:#4a2319;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:17px/1.65 var(--zh);padding-block:24px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+main{max-width:680px;margin:auto;display:grid;gap:20px}main>*{min-width:0}
+h1{font-size:28px;line-height:1.3;margin:0;text-wrap:balance}h1:focus{outline:0}p{margin:0}select{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:8px 12px;min-height:46px;max-width:100%}select:focus-visible{outline:3px solid var(--accent)}
+.soft{color:var(--soft);font-size:15px}
+.card{background:var(--card);border:1px solid var(--line);padding:24px;display:grid;gap:20px}
+.card{grid-template-columns:minmax(0,1fr)}select{width:100%}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{font-weight:700;padding:0;margin-bottom:8px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pick{position:relative;cursor:pointer}.pick input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.pick span{display:block;border:1.5px solid var(--line);border-radius:99px;padding:6px 18px}
+.pick input:checked+span{background:var(--fg);border-color:var(--fg);color:var(--card)}
+.pick input:focus-visible+span,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button{font:inherit;color:inherit;background:none;border:1.5px solid var(--line);padding:9px 18px;min-height:46px;border-radius:6px;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:var(--on);font-weight:700}button:disabled{cursor:default}button.main:disabled{opacity:.5}
+.strip{display:flex;flex-wrap:wrap;gap:5px}.strip i{width:20px;height:12px;border-radius:8px;border:1.5px solid var(--line)}
+.strip .now{border-color:var(--accent);border-width:2.5px}.strip .y{background:var(--ok);border-color:var(--ok)}.strip .n{border-color:var(--bad);background:linear-gradient(135deg,transparent 40%,var(--bad) 40% 60%,transparent 60%)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-variant-numeric:tabular-nums}
+.q{font:clamp(22px,5vw,28px)/1.55 var(--en);text-wrap:pretty;overflow-wrap:anywhere}
+.gap{display:inline-block;min-width:4.5em;border-bottom:2.5px solid currentColor;text-align:center;line-height:1.15}.gap.y{color:var(--ok);font-weight:700}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:14px;font:700 21px/1.3 var(--en);padding:14px 16px;text-align:left}
+.opt b{flex:none;display:grid;place-items:center;width:40px;height:24px;border:1.5px solid currentColor;border-radius:14px;font-size:14px}
+.opt:not(:disabled):hover{border-color:var(--fg)}
+.opt.y{border-color:var(--ok);background:var(--okbg);color:var(--ok)}.opt.n{border-color:var(--bad);background:var(--badbg);color:var(--bad)}
+.opt.zh{font-family:var(--zh);font-size:19px}
+.opt.sel b{background:currentColor}.opt small{margin-left:auto;font:500 14px var(--zh)}
+.ans{border-top:1.5px dashed var(--line);padding-top:20px;display:grid;gap:16px}
+.ver{font-weight:700;font-size:20px}.ver.y{color:var(--ok)}.ver.n{color:var(--bad)}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px}dt{font:700 18px/1.6 var(--en)}dd{margin:0}
+mark{background:var(--okbg);color:var(--ok);font-weight:700;padding:0 3px}
+.score{font:700 56px/1 var(--en);font-variant-numeric:tabular-nums}
+.rev{display:grid;gap:8px;border-top:1px solid var(--line);padding-top:16px}.rev .q{font-size:19px}
+body{margin:0}[hidden]{display:none!important}input#nm,textarea{font:inherit;color:inherit;background:var(--card);border:1.5px solid var(--line);border-radius:6px;padding:9px 12px;width:100%}input#nm:focus-visible,textarea:focus-visible{outline:3px solid var(--accent)}.lab{font-weight:700;display:block;margin-bottom:8px}.big{font:700 34px/1.3 var(--en);overflow-wrap:anywhere}p:empty,#nb:empty,#a:empty{display:none}.wide{width:100%;min-height:56px;font-size:19px}#nb{margin-top:-8px}body{font-size:20px;line-height:1.6;padding-block:18px 40px}main{gap:18px}h1{font-size:34px}.soft{font-size:17px}
+.card{padding:22px 18px}.q{font-size:clamp(28px,7vw,38px);line-height:1.45}.opt{font-size:27px;padding:16px 14px;min-height:68px}.opt.zh{font-size:24px}.opt small{font-size:15px}.opt b{font-size:16px}
+.ver{font-size:25px}dt{font-size:24px}dd{font-size:22px}.ans p:not(.ver){font-size:22px}button{padding:10px 18px;min-height:52px}.wide{font-size:24px;min-height:64px}.rev .q{font-size:24px}#nm{font-size:26px}
+@media(hover:none){.kb{display:none}}</style></head><body><main id="app"></main><script>
+const app=document.getElementById('app'),$=id=>document.getElementById(id);
+let BANK=[],MAP={},URL0='',me='',P={s:[],w:[]},paused=null,st=null,cfg={mode:'s',lv:['3','4','5'],u:0,n:10};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const API='https://script.google.com/macros/s/AKfycbybVyfXaKCvOk5KBKrxe7_UFSDHghSm88u8iYwMwfvt9XuFcKc9SkfaIhnad9Gn9Jtr/exec';
+/* 不帶 Google 登入資料，避免多帳號時打不開 */
+async function call(fn,...a){const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const x=await fetch(API,{method:'POST',credentials:'omit',body:JSON.stringify({fn,a}),signal:c.signal}),y=await x.json();if(!y.ok)throw new Error(y.e);return y.r}finally{clearTimeout(t)}}
+const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const stat=(m,q)=>+(P[m][q.no]||0);
+const raw=q=>q.s.match(/\*(.+?)\*/)[1];
+const ans=q=>st.m=='w'?q.m:raw(q);
+const alt=q=>st.m=='w'?q.dm:(/^\*/.test(q.s)?q.d[0].toUpperCase()+q.d.slice(1):q.d);
+const zh=s=>s.replace(/\*(.+?)\*/,'<mark>$1</mark>');
+const fill=(q,m,done)=>m=='w'?`<strong>${q.id}</strong>`:q.s.replace(/\*(.+?)\*/,(_,w)=>done?`<span class="gap y">${w}</span>`:'<span class="gap" role="img" aria-label="空格">&nbsp;</span>');
+const defs=q=>`<dl><dt>${q.id}</dt><dd>${q.m}</dd><dt>${q.d}</dt><dd>${q.dm}</dd></dl>`;
+const tr=(q,m)=>m=='w'?'':`<p>${zh(q.z)}</p>`;
+const top0=()=>{scrollTo(0,0);const h=app.querySelector('[data-f]');h&&h.focus({preventScroll:true})};
+const H=t=>`<h1 tabindex="-1" data-f>${t}</h1>`;
+/* 存檔：一次只送一批，失敗會自動重送；批號避免重複計算 */
+let queue=[],flight=null,sv='',seq=0,tries=0;const cid=Math.random().toString(36).slice(2,10);
+const pack=()=>st?{m:st.m,l:st.list.map(q=>q.no),i:st.r.length,r:st.r}:null;
+let dirty=false;
+function push(ev){if(!me)return;if(ev)queue.push(ev);dirty=true;pump()}
+function pump(){if(!me||flight||!dirty)return paint();const ev=queue.splice(0,400);flight={ev,st:pack(),b:cid+'-'+(++seq)};dirty=queue.length>0;send()}
+function send(){paint();call('save',me,flight.ev,flight.st,flight.b).then(()=>{flight=null;tries=0;pump()},()=>{tries++;paint();setTimeout(send,Math.min(20000,1500*tries)+Math.random()*1000)})}
+function paint(){const e=$('sv');if(e)e.textContent=!me?'不記錄進度':tries?'重試存檔中，先別關閉':flight||dirty?'儲存中…':'已儲存'}
+addEventListener('beforeunload',e=>{if(me&&(flight||dirty)){e.preventDefault();e.returnValue=''}});
+/* 使用者名稱 */
+function enter(msg){me='';st=null;app.innerHTML=`${H('學測單字二選一')}
+<form class="card" id="nf"><div><label for="nm" class="lab">使用者名稱（可填可不填）</label><input id="nm" maxlength="20" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 amy2027"></div>
+<p class="soft">4 到 20 個英文或數字。請自己記好，別用真名或容易撞名的。</p>
+<p id="er" role="alert" class="ver n"></p><div class="row"><button class="main" id="ok">確定</button></div></form>
+<section class="card"><p>不填也可以，但<strong>不會記錄學習進度</strong>。</p><div class="row"><button id="anon">不填，直接作答</button></div></section>${foot()}`;
+$('er').textContent=msg||'';$('anon').onclick=()=>{me='';P={s:[],w:[]};paused=null;home()};
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim().toLowerCase();if(!/^[a-z0-9]{4,20}$/.test(n)){$('er').textContent=n?'只能用 4 到 20 個英文或數字。':'請輸入名稱，或按「不填，直接作答」。';return}check(n)};top0()}
+function busy(t){app.innerHTML=`${H('學測單字二選一')}<p role="status">${t}</p>`}
+const why=e=>e&&/名稱|人數/.test(e.message||'')?e.message.replace(/^Error: /,''):'連線失敗，請稍後再試一次。';
+async function check(n){busy('正在尋找進度…');try{const x=JSON.parse(await call('login',n,false));if(x.found)return load(n,x);
+app.innerHTML=`${H('沒有這個名稱')}<section class="card"><p class="big">${n}</p><p>第一次用？按建立。用過？可能打錯字了。</p><div class="row"><button class="main" id="mk">建立新名稱</button><button id="bk">重新輸入</button></div></section>`;
+$('bk').onclick=()=>enter();$('mk').onclick=async()=>{busy('正在建立…');try{const y=JSON.parse(await call('login',n,true));if(y.taken)return enter('剛剛有人用了這個名稱，請換一個。');load(n,y)}catch(e){enter(why(e))}};top0()}catch(e){enter(why(e))}}
+function load(n,x){me=n;P={s:(x.s||'').split(''),w:(x.w||'').split('')};paused=null;
+if(x.st){const l=x.st.l.map(k=>MAP[k]);if(l.every(Boolean)&&x.st.r.length<l.length&&l.length)paused={m:x.st.m,list:l,r:x.st.r.map(Boolean)}}
+const c=m=>BANK.filter(q=>stat(m,q)).length,b=m=>BANK.filter(q=>stat(m,q)==1).length;
+app.innerHTML=`${H(x.isNew?'名稱建立好了':'歡迎回來')}<section class="card"><p class="big">${n}</p>${x.isNew?'':`<p>例句填空：做過 ${c('s')}，錯題 ${b('s')}<br>中文意思：做過 ${c('w')}，錯題 ${b('w')}</p>`}
+<p><strong>記下名稱，下次才能接續。</strong>複製後馬上貼到 LINE。</p>
+<div class="row"><button class="main" id="cp">一鍵複製</button><button id="dl">下載文字檔</button></div><p id="cm" role="status"></p><textarea id="ct" rows="4" readonly hidden></textarea></section>
+<div class="row"><button class="main" id="nx">繼續</button><button id="bk">不是我</button></div>`;
+$('cp').onclick=()=>copy();$('dl').onclick=()=>{const a=document.createElement('a');a.href=window.URL.createObjectURL(new Blob(['﻿'+note()],{type:'text/plain'}));a.download='學測單字_使用者名稱.txt';a.click();$('cm').textContent='沒下載到？改用「一鍵複製」。'};
+$('nx').onclick=()=>paused?resume():home();$('bk').onclick=()=>enter();top0()}
+const note=()=>`【學測單字二選一】\n我的使用者名稱：${me}\n網址：${URL0}\n下次輸入同樣的名稱，就能接續進度。`;
+async function copy(){const t=$('ct');let ok=false;try{await navigator.clipboard.writeText(note());ok=true}catch(e){}
+t.value=note();if(!ok){t.hidden=false;t.focus();t.select();t.setSelectionRange(0,9999);try{ok=document.execCommand('copy')}catch(e){}}
+if(ok){t.hidden=true;$('cm').textContent='已複製！快貼到 LINE 或備忘錄。'}else $('cm').textContent='不能自動複製，請長按下面的文字複製。'}
+function resume(){app.innerHTML=`${H('上次沒做完，要繼續嗎？')}<section class="card"><p>${paused.m=='s'?'例句填空':'單字中文意思'}：已做 ${paused.r.length} / ${paused.list.length} 題</p><div class="row"><button class="main" id="ct2">從第 ${paused.r.length+1} 題繼續</button><button id="nw">重新選題</button></div></section>`;
+$('ct2').onclick=()=>{st={m:paused.m,list:paused.list,i:paused.r.length,r:paused.r};paused=null;show()};$('nw').onclick=()=>{paused=null;st=null;push();home()};top0()}
+const foot=()=>`<p class="soft">單字級別：大考中心《高中英文參考詞彙表》（111 學年度起適用）。著作權屬大學入學考試中心基金會，僅供非營利使用。</p>`;
+const bar=()=>`<div class="top soft"><span>${me?`使用者：<strong>${me}</strong>`:'未填名稱'}　<span id="sv" role="status"></span></span><span class="row">${me?'<button id="cp0">複製名稱</button>':''}<button id="sw">${me?'換使用者':'填寫名稱'}</button></span></div><p id="cm" role="status"></p><textarea id="ct" rows="4" readonly hidden></textarea>`;
+function wire(){paint();if($('cp0'))$('cp0').onclick=copy;$('sw').onclick=()=>{if(me&&(flight||dirty)){$('cm').textContent='還在儲存，請稍等。';return}enter()}}
+/* 選題 */
+const range=()=>BANK.filter(q=>cfg.lv.includes(q.lv)&&(!cfg.u||q.u==cfg.u));
+function home(){st=null;const pk=(t,n,v,l,c)=>`<label class="pick"><input type="${t}" name="${n}" id="${n}${v}" value="${v}" ${c?'checked':''}><span id="t${n}${v}">${l}</span></label>`;
+app.innerHTML=`${H('學測單字二選一')}${bar()}<form class="card" id="f">
+<fieldset><legend>題型</legend><div class="row">${pk('radio','mode','s','例句填空',cfg.mode=='s')}${pk('radio','mode','w','單字中文意思',cfg.mode=='w')}</div></fieldset>
+<fieldset><legend>級別（可複選）</legend><div class="row">${['3','4','5'].map(l=>pk('checkbox','lv',l,`第 ${l} 級`,cfg.lv.includes(l))).join('')}</div></fieldset>
+<div><label for="unit" class="lab">單元</label><select id="unit"></select></div>
+<fieldset><legend>題數</legend><div class="row">${[10,20,30,0].map(n=>pk('radio','n',n,n?n+' 題':'全部',cfg.n==n)).join('')}</div></fieldset>
+<p id="msg" role="status"></p><div class="row"><button class="main" id="go">開始測驗</button><button type="button" id="rw">練習錯題</button></div></form>${me?'':'<p><strong>未填名稱，不會記錄學習進度。</strong></p>'}${foot()}`;
+const sync=()=>{const v=n=>document.querySelector(`[name=${n}]:checked`).value;cfg.mode=v('mode');cfg.n=+v('n');cfg.lv=[...document.querySelectorAll('[name=lv]:checked')].map(x=>x.value);
+const U=BANK.filter(q=>cfg.lv.includes(q.lv)),us=U.reduce((a,q)=>Math.max(a,q.u),0),one=cfg.lv.length==1;if(cfg.u>us)cfg.u=0;
+$('unit').innerHTML='<option value="0">全部單元</option>'+Array.from({length:us},(_,i)=>{const L=one?U.filter(q=>q.u==i+1):[];return `<option value="${i+1}">單元 ${i+1}${L.length?`（${L[0].id} 到 ${L[L.length-1].id}）`:''}</option>`}).join('');$('unit').value=cfg.u;
+const R=range(),t=R.length,c=[0,1,2].map(k=>R.filter(q=>stat(cfg.mode,q)==k).length);$('tn0').textContent=t?`全部 ${t} 題`:'全部';$('go').disabled=!t;$('rw').hidden=!c[1];$('rw').textContent=`練習錯題（${c[1]} 題）`;
+$('msg').textContent=!t?'請至少選一個級別。':`沒做過 ${c[0]}，答錯 ${c[1]}，答對 ${c[2]}`};
+$('unit').onchange=()=>{cfg.u=+$('unit').value};$('f').onchange=sync;sync();wire();
+$('f').onsubmit=e=>{e.preventDefault();const p=shuf(range());p.sort((a,b)=>stat(cfg.mode,a)-stat(cfg.mode,b));start(cfg.mode,shuf(cfg.n?p.slice(0,cfg.n):p))};
+$('rw').onclick=()=>start(cfg.mode,shuf(range().filter(q=>stat(cfg.mode,q)==1)));top0()}
+function start(m,list){st={m,list,i:0,r:[]};push();show()}
+function show(){const q=st.list[st.i],n=st.list.length;st.done=false;st.o=shuf([ans(q),alt(q)]);
+app.innerHTML=`<div class="top"><strong tabindex="-1" data-f style="outline:0">第 ${st.i+1} 題，共 ${n} 題</strong><span class="row"><span class="soft">第 ${q.lv} 級</span><button id="quit">結束測驗</button></span></div><p class="soft" style="margin-top:-10px">${me?me+'　':''}<span id="sv" role="status"></span></p>
+${n>60?'':`<div class="strip" aria-hidden="true">${st.list.map((_,i)=>`<i class="${i<st.i?(st.r[i]?'y':'n'):i==st.i?'now':''}"></i>`).join('')}</div>`}
+<section class="card"><p class="q" id="q" lang="en">${fill(q,st.m,0)}</p><div class="opts">${st.o.map((w,i)=>`<button class="opt${st.m=='w'?' zh':''}" id="o${i}" lang="${st.m=='w'?'zh-Hant':'en'}"><b>${'AB'[i]}</b>${w}</button>`).join('')}</div><div id="nb"></div><div id="a" role="status"></div></section><p class="soft kb">鍵盤：A、B 作答，Enter 下一題</p>`;
+st.o.forEach((_,i)=>$('o'+i).onclick=()=>pick(i));$('quit').onclick=()=>{if(st.r.length)result();else{st=null;push();home()}};paint();top0()}
+function pick(k){if(!st||st.done)return;st.done=true;const q=st.list[st.i],w=ans(q),ok=st.o[k]==w,last=st.i+1>=st.list.length;st.r.push(ok);
+while(P[st.m].length<=q.no)P[st.m].push('0');P[st.m][q.no]=ok?'2':'1';push([st.m,q.no,ok?1:0]);
+st.o.forEach((x,i)=>{const b=$('o'+i);b.disabled=true;if(x==w)b.classList.add('y');else if(i==k)b.classList.add('n');if(i==k)b.classList.add('sel');if(x==w||i==k)b.insertAdjacentHTML('beforeend',`<small lang="zh-Hant">${x==w?'正確答案':'你的答案'}</small>`)});
+$('q').innerHTML=fill(q,st.m,1);$('a').className='ans';$('nb').innerHTML=`<button class="main wide" id="next">${last?'看成績':'下一題'}</button>`;$('a').innerHTML=`<p class="ver ${ok?'y':'n'}">${ok?'答對了！':'答錯了，答案是 '+w}</p>${defs(q)}${tr(q,st.m)}`;
+const s=app.querySelectorAll('.strip i')[st.i];s&&(s.className=ok?'y':'n');
+$('next').onclick=()=>{if(last)result();else{st.i++;show()}};$('next').focus({preventScroll:true});$('next').scrollIntoView({block:'nearest'})}
+function result(){const {r,m,list}=st,y=r.filter(Boolean).length,miss=list.filter((_,i)=>r[i]===false);st=null;push();
+app.innerHTML=`${H('測驗成績')}${bar()}<section class="card"><p class="score">${y} / ${r.length}</p><p>答對率 ${Math.round(y/r.length*100)}%${miss.length?`，答錯 ${miss.length} 題`:'，全部答對'}</p><div class="row">${miss.length?'<button class="main" id="again">重做這次的錯題</button>':''}<button id="home">再選題目</button></div></section>
+${miss.length?`<section class="card"><strong>錯題複習</strong>${miss.map(q=>`<div class="rev"><p class="q">${fill(q,m,1)}</p>${defs(q)}${tr(q,m)}</div>`).join('')}</section>`:''}`;
+$('home').onclick=home;if(miss.length)$('again').onclick=()=>start(m,shuf(miss));wire();top0()}
+addEventListener('keydown',e=>{if(!st||e.metaKey||e.ctrlKey||e.altKey||e.repeat)return;const k={a:0,1:0,b:1,2:1}[e.key.toLowerCase()];if(k!==undefined&&$('o0'))pick(k)});
+(async()=>{busy('題庫載入中…');try{const x=JSON.parse(await call('getBank'));URL0=location.href.split(/[?#]/)[0];const c={};
+BANK=x.rows.map(a=>a.map(esc)).map(([no,lv,id,s,d,m,dm,z])=>({no:+no,lv,id,s,d,m,dm,z})).filter(q=>/\*.+?\*/.test(q.s));
+BANK.sort((a,b)=>a.lv<b.lv?-1:a.lv>b.lv?1:a.id<b.id?-1:1).forEach(q=>{c[q.lv]=(c[q.lv]||0)+1;q.u=Math.min(20,Math.ceil(c[q.lv]/50));MAP[q.no]=q});enter()}
+catch(e){busy('載入失敗，請重新整理。')}})();
+</script></body></html>
