@@ -73,26 +73,30 @@ addEventListener('beforeunload',e=>{if(me&&!lost&&(flight||dirty)){e.preventDefa
 /* 使用者名稱 */
 function enter(msg,nm){me='';pw='';tok='';st=null;paused=null;due='';lost=false;queue=[];flight=null;dirty=false;tries=0;app.innerHTML=`${H('學測單字二選一')}
 <form class="card" id="nf"><div><label for="nm" class="lab">使用者名稱</label><input id="nm" class="in" maxlength="20" autocomplete="username" autocapitalize="off" spellcheck="false" placeholder="4 到 20 個英文或數字"></div>
-<div><label for="pw" class="lab">密碼</label><input id="pw" class="in" type="password" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="4 位數字"></div>
-<p class="soft">第一次用，自己取就好。別用真名，也別用提款卡密碼。</p>
+<div><label for="pw" class="lab">密碼</label><input id="pw" class="in" type="password" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="8 個字，英文＋數字"></div>
+<p class="soft">第一次用，自己取就好。密碼 8 個字，英文和數字都要有，不分大小寫。別用真名，也別用其他網站的密碼。</p>
 <p id="er" role="alert" class="ver n"></p><div class="row"><button class="main" id="ok">登入／建立</button></div></form>
 <section class="card"><p>不登入也可以，但<strong>不會記錄學習進度</strong>。</p><div class="row"><button id="anon">不登入，直接作答</button></div></section>${foot()}`;
 $('nm').value=nm||'';$('er').textContent=msg||'';$('anon').onclick=()=>{P={s:[],w:[]};home()};
-$('nf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim().toLowerCase(),p=$('pw').value.trim();const m=!/^[a-z0-9]{4,20}$/.test(n)?'名稱要 4 到 20 個英文或數字。':!/^\d{4}$/.test(p)?'密碼要 4 位數字。':'';if(m){$('er').textContent=m;return}check(n,p,'')};top0()}
+$('nf').onsubmit=e=>{e.preventDefault();const n=$('nm').value.trim().toLowerCase(),p=$('pw').value.trim().toLowerCase();const m=!/^[a-z0-9]{4,20}$/.test(n)?'名稱要 4 到 20 個英文或數字。':!PWOK(p)&&!/^\d{4}$/.test(p)?'密碼要 8 個字，英文和數字都要有。':'';if(m){$('er').textContent=m;return}check(n,p,'')};top0()}
 function busy(t){app.innerHTML=`${H('學測單字二選一')}<p role="status">${t}</p>`}
+const PWOK=p=>/^(?=.*[a-z])(?=.*\d)[a-z\d]{8}$/.test(p);
 const why=e=>e&&/名稱|人數|密碼/.test(e.message||'')?e.message.replace(/^Error: /,''):'連線失敗，請稍後再試一次。';
-async function check(n,p,mode){busy(mode=='new'?'正在建立…':'登入中…');let x;try{x=JSON.parse(await call('login2',n,p,mode))}catch(e){return enter(why(e),n)}
-if(x.t)return load(n,p,x);if(x.bad)return enter('密碼錯誤。忘記了請找老師。',n);if(x.locked)return enter('輸錯太多次，請 10 分鐘後再試。',n);if(x.taken)return enter('這個名稱有人用了，請換一個。');
-const set=x.needSet;app.innerHTML=`${H(set?'這個名稱還沒有密碼':'沒有這個名稱')}<section class="card"><p class="big">${n}</p><p>${set?'要用剛才輸入的 4 位數字當密碼嗎？以後都要輸入。':'第一次用？按建立。用過？可能打錯字了。'}</p><div class="row"><button class="main" id="mk">${set?'設定密碼':'建立'}</button><button id="bk">重新輸入</button></div></section>`;
-$('bk').onclick=()=>enter('',n);$('mk').onclick=()=>check(n,p,set?'set':'new');top0()}
+async function check(n,p,mode,np){busy(mode=='new'?'正在建立…':mode?'正在設定密碼…':'登入中…');let x;try{x=JSON.parse(await call('login2',n,p,mode,np||''))}catch(e){return enter(why(e),n)}
+if(x.t)return load(n,np||p,x);if(x.bad)return enter('密碼錯誤。忘記了請找老師。',n);if(x.locked)return enter('輸錯太多次，請 10 分鐘後再試。',n);if(x.taken)return enter('這個名稱有人用了，請換一個。');
+if(x.upgrade)return newPw(n,'','密碼要升級','密碼改成 8 個字，英文和數字都要有。進度都會保留。','改好了',q=>check(n,p,'up',q));
+const set=x.needSet;newPw(n,PWOK(p)?p:'',set?'這個名稱還沒有密碼':'沒有這個名稱',set?'設一個密碼，以後都要輸入。':'第一次用？確認密碼後按建立。用過？可能打錯字了。',set?'設定密碼':'建立',q=>check(n,q,set?'set':'new'),()=>enter('',n))}
+/* 設密碼的頁面：新帳號、補設、舊密碼升級共用；密碼明碼顯示，方便確認 */
+function newPw(n,v,t,msg,btn,ok,back){app.innerHTML=`${H(t)}<form class="card" id="np"><p class="big">${n}</p><p>${msg}</p><div><label for="p2" class="lab">密碼</label><input id="p2" class="in" maxlength="8" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="8 個字，英文＋數字"></div><p id="e2" role="alert" class="ver n"></p><div class="row"><button class="main" id="mk">${btn}</button><button type="button" id="bk">重新輸入</button></div></form>`;
+$('p2').value=v;$('bk').onclick=back||(()=>enter('',n));$('np').onsubmit=e=>{e.preventDefault();const q=$('p2').value.trim().toLowerCase();if(!PWOK(q)){$('e2').textContent='密碼要 8 個字，英文和數字都要有。';return}ok(q)};top0()}
 function load(n,p,x){me=n;pw=p;tok=x.t;P={s:(x.s||'').split(''),w:(x.w||'').split('')};paused=null;
 if(x.st){const l=x.st.l.map(k=>MAP[k]);if(l.every(Boolean)&&x.st.r.length<l.length&&l.length)paused={m:x.st.m,list:l,r:x.st.r.map(Boolean)}}
 const c=m=>BANK.filter(q=>stat(m,q)).length,b=m=>BANK.filter(q=>isBad(stat(m,q))).length;
-app.innerHTML=`${H(x.isNew?'建立好了':'歡迎回來')}<section class="card"><dl class="acc"><dt>名稱</dt><dd class="big">${n}</dd><dt>密碼</dt><dd class="big"><span id="pv">●●●●</span> <button id="sp" type="button">顯示</button></dd></dl>${x.isNew?'':`<p>例句填空：做過 ${c('s')}，錯題 ${b('s')}<br>中文意思：做過 ${c('w')}，錯題 ${b('w')}</p>`}
+app.innerHTML=`${H(x.isNew?'建立好了':'歡迎回來')}<section class="card"><dl class="acc"><dt>名稱</dt><dd class="big">${n}</dd><dt>密碼</dt><dd class="big"><span id="pv">●●●●●●●●</span> <button id="sp" type="button">顯示</button></dd></dl>${x.isNew?'':`<p>例句填空：做過 ${c('s')}，錯題 ${b('s')}<br>中文意思：做過 ${c('w')}，錯題 ${b('w')}</p>`}
 <p><strong>記下帳密，下次要用。</strong>存到自己的 LINE，別貼到群組。</p>
 <div class="row"><button class="main" id="cp">一鍵複製帳密</button><button id="dl">下載文字檔</button></div><p id="cm" role="status"></p><textarea id="ct" rows="5" readonly hidden></textarea></section>
 <div class="row"><button class="main" id="nx">繼續</button><button id="bk">不是我</button></div>`;
-$('sp').onclick=()=>{const h=$('sp').textContent=='顯示';$('pv').textContent=h?pw:'●●●●';$('sp').textContent=h?'隱藏':'顯示'};
+$('sp').onclick=()=>{const h=$('sp').textContent=='顯示';$('pv').textContent=h?pw:'●●●●●●●●';$('sp').textContent=h?'隱藏':'顯示'};
 $('cp').onclick=()=>copy();$('dl').onclick=()=>{const a=document.createElement('a');a.href=window.URL.createObjectURL(new Blob(['\ufeff'+note()],{type:'text/plain'}));a.download='學測單字_帳密.txt';a.click();$('cm').textContent='沒下載到？改用「一鍵複製帳密」。'};
 $('nx').onclick=()=>paused?resume():home();$('bk').onclick=()=>enter();top0()}
 const note=()=>`【學測單字二選一】\n名稱：${me}\n密碼：${pw}\n網址：${URL0}\n下次登入就能接續進度。`;
